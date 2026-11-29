@@ -1,0 +1,129 @@
+package campeonatoJava;
+
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class Main {
+   static Scanner scan = new Scanner(System.in);
+   static ArrayList<Time> listaTimes = new ArrayList<Time>();
+    public static void main(String[] args) {
+        printMenu();
+    }
+
+
+
+
+    public static void printMenu(){
+        int escolhaUsuario;
+        do{
+        
+        System.out.println("1 - CADASTRAR TIME");
+        System.out.println("2 - LISTAR TIMES");
+        System.out.println("3 - REGISTRAR PARTIDA");
+        System.out.println("4 - EXIBIR CLASSIFICACAO");
+        System.out.println("0 - SAIR");
+        escolhaUsuario = scan.nextInt() ;
+        scan.nextLine();
+        validarEscolha(escolhaUsuario);
+        }while(escolhaUsuario != 0);
+    }
+
+
+
+
+    private static void validarEscolha(int escolhaUsuario) {
+        switch(escolhaUsuario){
+            case 1:{
+                cadastrarTime();
+                break;
+            }
+            case 2:{
+                listarTimes();
+                break;
+            }
+            case 3:{
+                registrarPartida();
+                break;
+            }
+        }
+    }
+
+
+    private static void cadastrarTime(){
+        Time time = new Time();
+        System.out.println("Insira o nome do time que quer cadastrar");
+        time.setNome(scan.nextLine());
+        System.out.println("Time cadastrado!");
+        listaTimes.add(time);
+    }
+
+    private static void listarTimes(){
+        for(int i = 0; i < listaTimes.size(); i++ ){
+            System.out.printf("%d - %s \n", i + 1, listaTimes.get(i).getNome());
+        }        
+    }
+
+    private static void registrarPartida(){
+        int escolhaUsuario;
+        System.out.println("Insira o time mandante");
+        listarTimes();
+        escolhaUsuario = scan.nextInt();
+        Time timeMandante = listaTimes.get(escolhaUsuario - 1);
+
+        System.out.println("Insira o time Visitante");
+        listarTimes();
+        escolhaUsuario = scan.nextInt();
+        Time timeVisitante = listaTimes.get(escolhaUsuario - 1);
+
+        if(timeMandante == timeVisitante){
+            System.out.println("Um time nao pode jogar contra ele mesmo");
+            return;
+        }
+
+        System.out.println("Insira quantos gols o time mandante fez");
+        int golsMandante = scan.nextInt();
+        scan.nextLine();
+
+        System.out.println("Insira quantos gols o time visitante fez");
+        int golsVisitante = scan.nextInt();
+        scan.nextLine();
+
+        if(golsMandante > golsVisitante){
+          timeMandante.registrarVitoria(golsMandante,golsVisitante);  
+          timeVisitante.registrarDerrota(golsVisitante, golsMandante);
+        }
+        else if(golsVisitante > golsMandante){
+            timeVisitante.registrarVitoria(golsVisitante, golsMandante);
+            timeMandante.registrarDerrota(golsMandante, golsVisitante);
+        }
+        else{
+            timeMandante.registrarEmpate(golsMandante, golsVisitante);
+            timeVisitante.registrarEmpate(golsVisitante,golsMandante);
+        }
+
+
+    }
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
