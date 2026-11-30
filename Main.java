@@ -1,11 +1,12 @@
 package campeonatoJava;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Scanner;
 
 public class Main {
    static Scanner scan = new Scanner(System.in);
-   static ArrayList<Time> listaTimes = new ArrayList<Time>();
+   static ArrayList<Time> listaTimes = new ArrayList<>();
     public static void main(String[] args) {
         printMenu();
     }
@@ -33,6 +34,10 @@ public class Main {
 
     private static void validarEscolha(int escolhaUsuario) {
         switch(escolhaUsuario){
+            case 0:{
+                System.out.println("Saindo do sistema");
+                break;
+            }
             case 1:{
                 cadastrarTime();
                 break;
@@ -43,6 +48,10 @@ public class Main {
             }
             case 3:{
                 registrarPartida();
+                break;
+            }
+            case 4:{
+                tabelaClassificacao();
                 break;
             }
         }
@@ -102,6 +111,15 @@ public class Main {
         }
 
 
+    }
+
+    private static void tabelaClassificacao(){
+        listaTimes.sort(Comparator.comparingInt(Time::getPontos).reversed());
+        for(int i = 0; i < listaTimes.size(); i++){
+
+        
+        System.out.printf("%d %s %d %d %d \n", i + 1, listaTimes.get(i).getNome(),listaTimes.get(i).getPontos(),listaTimes.get(i).getVitorias(),listaTimes.get(i).getDerrotas());
+        }
     }
 
     
