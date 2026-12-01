@@ -68,7 +68,7 @@ public class Time {
     }
 
     public void registrarVitoria(int marcados, int sofridos){
-        pontos =+ 3;
+        pontos = pontos + 3;
         vitorias++;
         golsMarcados = golsMarcados + marcados;
         golsSofridos = golsSofridos + sofridos;
@@ -86,16 +86,4 @@ public class Time {
         golsSofridos = golsSofridos + sofridos;
 
     }
-
-
-
-
-
-
-
-
-
-
-
-
 }

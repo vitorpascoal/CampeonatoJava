@@ -62,13 +62,26 @@ public class Main {
         Time time = new Time();
         System.out.println("Insira o nome do time que quer cadastrar");
         time.setNome(scan.nextLine());
+
+
+        for(Time t : listaTimes){
+            if(t.getNome().equalsIgnoreCase(time.getNome())){
+                System.out.println("Este time ja esta cadastrado");
+                return;
+            }
+        }
+
         System.out.println("Time cadastrado!");
         listaTimes.add(time);
     }
 
     private static void listarTimes(){
+        if(listaTimes.isEmpty()){
+            System.out.println("Nao tem nenhum time cadastrado");
+            return;
+        }
         for(int i = 0; i < listaTimes.size(); i++ ){
-            System.out.printf("%d - %s \n", i + 1, listaTimes.get(i).getNome());
+            System.out.printf("%d - TIME: %s \n", i + 1, listaTimes.get(i).getNome());
         }        
     }
 
@@ -114,11 +127,9 @@ public class Main {
     }
 
     private static void tabelaClassificacao(){
-        listaTimes.sort(Comparator.comparingInt(Time::getPontos).reversed());
+        listaTimes.sort(Comparator.comparingInt(Time::getPontos).reversed().thenComparing(Comparator.comparingInt(Time :: getSaldoGols).reversed()));
         for(int i = 0; i < listaTimes.size(); i++){
-
-        
-        System.out.printf("%d %s %d %d %d \n", i + 1, listaTimes.get(i).getNome(),listaTimes.get(i).getPontos(),listaTimes.get(i).getVitorias(),listaTimes.get(i).getDerrotas());
+        System.out.printf("%d - TIME: %s PONTOS: %d VITORIAS: %d DERROTAS: %d EMPATES: %d SALDO DE GOLS: %d\n", i + 1, listaTimes.get(i).getNome(),listaTimes.get(i).getPontos(),listaTimes.get(i).getVitorias(),listaTimes.get(i).getDerrotas(),listaTimes.get(i).getEmpates(),listaTimes.get(i).getSaldoGols());
         }
     }
 
