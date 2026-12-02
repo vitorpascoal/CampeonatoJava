@@ -25,6 +25,10 @@ public class Main {
         System.out.println("0 - SAIR");
         escolhaUsuario = scan.nextInt() ;
         scan.nextLine();
+        if(escolhaUsuario < 0 || escolhaUsuario > 4){
+            System.out.println("Insira um numero valido");
+            return;
+        }
         validarEscolha(escolhaUsuario);
         }while(escolhaUsuario != 0);
     }
@@ -87,6 +91,10 @@ public class Main {
 
     private static void registrarPartida(){
         int escolhaUsuario;
+        if(listaTimes.size() < 2){
+            System.out.println("É preciso ter pelo menos 2 times para registrar uma partida");
+            return;
+        }
         System.out.println("Insira o time mandante");
         listarTimes();
         escolhaUsuario = scan.nextInt();
@@ -109,6 +117,12 @@ public class Main {
         System.out.println("Insira quantos gols o time visitante fez");
         int golsVisitante = scan.nextInt();
         scan.nextLine();
+
+        if(golsMandante < 0 || golsVisitante < 0){
+            System.out.println("Quantidade invalida de gols");
+            return;
+        }
+
 
         if(golsMandante > golsVisitante){
           timeMandante.registrarVitoria(golsMandante,golsVisitante);  
